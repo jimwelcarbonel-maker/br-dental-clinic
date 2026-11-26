@@ -33,6 +33,23 @@
   --navbar-h: 68px;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #17211d;
+  --surface-raised: #1d2a25;
+  --bg-main: #0f1714;
+  --border-color: #293832;
+  --border-dark: #40564e;
+  --text-main: #edf5f1;
+  --text-muted: #a7b8b1;
+  --teal-light: #18352f;
+  --danger-bg: #3a2020;
+  --warning-bg: #3a301b;
+  --success-bg: #193528;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
 
 /* 02. RESET & BASE -------------------------------------------------------- */
 *, *::before, *::after {
@@ -88,6 +105,127 @@ input::placeholder, textarea::placeholder { color: #53645d; opacity: 1; }
 .max-w-prose { max-width: 680px; }
 .divider { border: 0; height: 1px; background: var(--border-color); margin: 1rem 0; }
 .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+/* Dark mode */
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .top-navbar,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .dropdown-panel,
+:root[data-theme="dark"] .modal-dialog,
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .global-search-results,
+:root[data-theme="dark"] .profile-detail,
+:root[data-theme="dark"] .profile-menu-toggle,
+:root[data-theme="dark"] .settings-card,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .availability-card,
+:root[data-theme="dark"] .availability-row,
+:root[data-theme="dark"] .site-nav,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .notfound-card,
+:root[data-theme="dark"] .site-nav-links {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .sidebar-header,
+:root[data-theme="dark"] .sidebar-footer,
+:root[data-theme="dark"] .dropdown-header,
+:root[data-theme="dark"] .modal-header,
+:root[data-theme="dark"] .modal-footer,
+:root[data-theme="dark"] .profile-dropdown-heading,
+:root[data-theme="dark"] .site-nav {
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .navbar-search input[type="search"],
+:root[data-theme="dark"] .input-readonly,
+:root[data-theme="dark"] .profile-detail,
+:root[data-theme="dark"] .profile-dropdown-item,
+:root[data-theme="dark"] .btn-soft {
+  background: #111917;
+  color: var(--text-main);
+  border-color: var(--border-dark);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder,
+:root[data-theme="dark"] .navbar-search input[type="search"]::placeholder {
+  color: #91a49d;
+}
+
+:root[data-theme="dark"] .nav-link:hover,
+:root[data-theme="dark"] .btn-icon:hover,
+:root[data-theme="dark"] .profile-dropdown-item:hover,
+:root[data-theme="dark"] .notification-item-button:hover,
+:root[data-theme="dark"] .global-search-result:hover,
+:root[data-theme="dark"] .dropdown-item:hover,
+:root[data-theme="dark"] .site-nav-links a:hover,
+:root[data-theme="dark"] .site-nav-links a[aria-current="page"] {
+  background: var(--surface-raised);
+  color: var(--teal-dark);
+}
+
+:root[data-theme="dark"] .data-table th {
+  background: #1a2521;
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .data-table td,
+:root[data-theme="dark"] .data-table th {
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .theme-toggle-button {
+  background: var(--surface-raised);
+  color: var(--text-main);
+  border-color: var(--border-dark);
+}
+
+.theme-toggle-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle-button:hover { background: var(--teal-light); }
+.theme-toggle-button .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle-button .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle-button .theme-icon-sun { display: block; }
+
+.theme-toggle-button--fixed {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1200;
+  box-shadow: var(--shadow-md);
+}
+
+body,
+.sidebar,
+.top-navbar,
+.card,
+.dropdown-panel,
+.modal-dialog,
+.site-nav,
+.auth-card,
+input,
+select,
+textarea {
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
 
 
 /* 04. BUTTONS ------------------------------------------------------------- */
